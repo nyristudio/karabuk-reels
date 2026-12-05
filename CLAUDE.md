@@ -11,7 +11,9 @@ Bu depo **@dumanlikent.ai** Instagram hesabının Reels hattıdır (Karabük tem
   `.github/workflows/yayinla.yml` 20 dakikada bir `araclar/zamanla.py` ile zamanı gelen bölüme
   `KULLANICI_ONAYI` yazar ve yükler. Yeni onaylı bölümleri, son planlı yuvadan sonraki boş yuvalara sırayla koy.
 - **Elde yayınlanmamış video varken yeni video hazırlama** (kullanıcı isteği, 2026-12-05).
-- **"Abi" kelimesini azalt:** bölüm başına en fazla 2–3 kez. Puslu Çocuk her cümleye "abi" ile başlamasın.
+- **"Abi" yerine "abisinin":** yeni videolarda Puslu Çocuk "abi" demez, onun yerine Karabük ağzıyla
+  "abisinin" der (ör. "Abisinin, burası Karabük!"). Bunu da abartma: bölüm başına 2–3 kez yeter.
+  (Kullanıcı isteği, 2026-12-05. Önceki 11 bölüm olduğu gibi kalır, müzikleri de değişmez.)
 - **Fon müziği değişti:** eski zıplayan sentez döngü kullanılmaz (sinir bozucu bulundu).
   `araclar/mix_ep.py` artık sakin akor + seyrek tını kullanıyor; daha da sade tutabilirsin, yüksek/tekrarlı tını yok.
 - Süre hedefi 45 sn – 1 dk. Dikey 1080x1920, 30 fps.
