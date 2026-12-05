@@ -16,7 +16,7 @@ import glob, json, os, subprocess, sys, time, urllib.parse, urllib.request, urll
 TOKEN_PEEK = "".join(os.environ.get("IG_ACCESS_TOKEN", "").split()).strip("'\"")
 API = ("https://graph.instagram.com/v21.0" if TOKEN_PEEK.startswith("IG")
        else "https://graph.facebook.com/v21.0")
-IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()  # Karabük hesabının kimliği (secret)
+IG_USER_ID = os.environ.get("IG_USER_ID", "").strip() or "17841427421688330"  # @dumanlikent.ai
 REPO = os.environ.get("GITHUB_REPOSITORY", "nyristudio/karabuk-reels")
 TOKEN = "".join(os.environ.get("IG_ACCESS_TOKEN", "").split()).strip("'\"")
 
