@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const {spawn}=requ
  const d=JSON.parse(fs.readFileSync(dir+'/data.json'));
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
  p.on('pageerror',e=>console.log('ERR',e.message));
- await p.goto('file:///home/claude/kb/engine.html');await p.evaluate(d=>window.setup(d),d);
+ await p.goto('file://'+__dirname+'/engine.html');await p.evaluate(d=>window.setup(d),d);
  if(mode==='test'){ for(const t of process.argv.slice(4).map(Number)){const u=await p.evaluate(t=>window.frame(t),t);fs.writeFileSync(`${dir}/test_${t}.jpg`,Buffer.from(u.split(',')[1],'base64'))} }
  else{
   const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',dir+'/video_tmp.mp4'],{stdio:['pipe','inherit','inherit']});
