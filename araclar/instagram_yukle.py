@@ -115,9 +115,23 @@ def main():
         if API.endswith("graph.instagram.com/v21.0"):
             IG_USER_ID = str(call("GET", "me", fields="user_id,username").get("user_id", ""))
             print("Kimlik anahtardan bulundu:", IG_USER_ID)
+        else:
+            # Birleşik giriş / Facebook anahtarı: bağlı sayfalardaki Instagram hesaplarını bul
+            pages = call("GET", "me/accounts", soft=True,
+                         fields="name,instagram_business_account{id,username}").get("data", [])
+            igs = [p["instagram_business_account"] for p in pages if p.get("instagram_business_account")]
+            print("Anahtarın gördüğü Instagram hesapları:", [a.get("username") for a in igs])
+            adaylar = [a for a in igs if a.get("username") != "cizgikesitai"]
+            if len(adaylar) == 1:
+                IG_USER_ID = adaylar[0]["id"]
+                print("Karabük hesabı seçildi:", adaylar[0].get("username"), IG_USER_ID)
+            else:
+                print("Karabük hesabı tek başına bulunamadı (cizgikesitai'ye asla atılmaz).")
         if not IG_USER_ID:
             print("IG_USER_ID tanımlı değil; yayın atlandı. Bekleyen:", todo); return
     me = call("GET", IG_USER_ID, fields="username")
+    if me.get("username") == "cizgikesitai":
+        sys.exit("Bu anahtar @cizgikesitai hesabını gösteriyor; Karabük videosu oraya atılmaz.")
     print("Hesap:", me.get("username"), "| API:", API)
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     for d in todo[:1]:  # her çalışmada en fazla 1 Reels
