@@ -13,12 +13,12 @@ import glob, json, os, subprocess, sys, time, urllib.parse, urllib.request, urll
 
 # Birleşik girişten (system-user) alınan anahtar graph.facebook.com ile çalışır;
 # Instagram girişi anahtarı (IG... ile başlar) graph.instagram.com ile.
-TOKEN_PEEK = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+TOKEN_PEEK = "".join(os.environ.get("IG_ACCESS_TOKEN", "").split()).strip("'\"")
 API = ("https://graph.instagram.com/v21.0" if TOKEN_PEEK.startswith("IG")
        else "https://graph.facebook.com/v21.0")
 IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()  # Karabük hesabının kimliği (secret)
 REPO = os.environ.get("GITHUB_REPOSITORY", "nyristudio/karabuk-reels")
-TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+TOKEN = "".join(os.environ.get("IG_ACCESS_TOKEN", "").split()).strip("'\"")
 
 
 def call(method, path, soft=False, **params):
@@ -109,7 +109,10 @@ def main():
     if not todo and not stories:
         print("Yayınlanacak yeni bölüm yok."); return
     global IG_USER_ID
+    raw = os.environ.get("IG_ACCESS_TOKEN", "")
     print("Anahtar var mı:", bool(TOKEN), "| Kimlik var mı:", bool(IG_USER_ID))
+    print("Anahtar teşhisi: uzunluk", len(raw), "| ilk 4:", raw.strip()[:4], "| boşluk/satır:", any(c.isspace() for c in raw.strip()),
+          "| tırnak:", raw.strip()[:1] in "'\"" if raw.strip() else False)
     if not TOKEN:
         print("IG_ACCESS_TOKEN tanımlı değil; yayın atlandı. Bekleyen:", todo); return
     if not IG_USER_ID:
@@ -118,8 +121,9 @@ def main():
             print("Kimlik anahtardan bulundu:", IG_USER_ID)
         else:
             # Birleşik giriş / Facebook anahtarı: bağlı sayfalardaki Instagram hesaplarını bul
-            pages = call("GET", "me/accounts", soft=True,
-                         fields="name,instagram_business_account{id,username}").get("data", [])
+            pr = call("GET", "me/accounts", soft=True, fields="name,instagram_business_account{id,username}")
+            if "error" in pr: print("Facebook denemesi:", str(pr["error"])[:200])
+            pages = pr.get("data", [])
             igs = [p["instagram_business_account"] for p in pages if p.get("instagram_business_account")]
             print("Anahtarın gördüğü Instagram hesapları:", [a.get("username") for a in igs])
             adaylar = [a for a in igs if a.get("username") != "cizgikesitai"]
