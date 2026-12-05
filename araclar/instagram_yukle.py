@@ -107,8 +107,16 @@ def main():
                      and not os.path.exists(f"{d}/hikaye.json"))
     if not todo and not stories:
         print("Yayınlanacak yeni bölüm yok."); return
-    if not TOKEN or not IG_USER_ID:
-        print("IG_ACCESS_TOKEN veya IG_USER_ID tanımlı değil; yayın atlandı. Bekleyen:", todo); return
+    global IG_USER_ID
+    print("Anahtar var mı:", bool(TOKEN), "| Kimlik var mı:", bool(IG_USER_ID))
+    if not TOKEN:
+        print("IG_ACCESS_TOKEN tanımlı değil; yayın atlandı. Bekleyen:", todo); return
+    if not IG_USER_ID:
+        if API.endswith("graph.instagram.com/v21.0"):
+            IG_USER_ID = str(call("GET", "me", fields="user_id,username").get("user_id", ""))
+            print("Kimlik anahtardan bulundu:", IG_USER_ID)
+        if not IG_USER_ID:
+            print("IG_USER_ID tanımlı değil; yayın atlandı. Bekleyen:", todo); return
     me = call("GET", IG_USER_ID, fields="username")
     print("Hesap:", me.get("username"), "| API:", API)
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
