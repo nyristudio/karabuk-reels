@@ -99,6 +99,7 @@ def publish_story(folder, sha, uid):
 
 
 def main():
+    global API
     todo = sorted(d for d in glob.glob("videolar/*")
                   if os.path.exists(f"{d}/KULLANICI_ONAYI")
                   and not os.path.exists(f"{d}/yayin.json"))
@@ -127,6 +128,13 @@ def main():
                 print("Karabük hesabı seçildi:", adaylar[0].get("username"), IG_USER_ID)
             else:
                 print("Karabük hesabı tek başına bulunamadı (cizgikesitai'ye asla atılmaz).")
+            if not IG_USER_ID:
+                # Anahtar Instagram girişi anahtarı olabilir ("IG" ile başlamasa da) — onu dene
+                API = "https://graph.instagram.com/v21.0"
+                r = call("GET", "me", soft=True, fields="user_id,username")
+                print("Instagram girişi denemesi:", {k: v for k, v in r.items() if k != "error"} or r.get("error", "")[:200])
+                if r.get("user_id"):
+                    IG_USER_ID = str(r["user_id"])
         if not IG_USER_ID:
             print("IG_USER_ID tanımlı değil; yayın atlandı. Bekleyen:", todo); return
     me = call("GET", IG_USER_ID, fields="username")
