@@ -5,9 +5,6 @@ on:
     branches: [main]
     paths: ["videolar/**"]
   workflow_dispatch:
-  schedule:
-    # İstanbul 12:00, 14:00, 16:00, 18:00 yayın yuvaları; GitHub zamanlayıcısı gecikebildiği için 20 dakikada bir kontrol
-    - cron: "7,27,47 9-15 * * *"
 
 permissions:
   contents: write

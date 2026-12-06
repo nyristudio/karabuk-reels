@@ -8,7 +8,8 @@ Bu depo **@dumanlikent.ai** Instagram hesabının Reels hattıdır (Karabük tem
 - **Kullanıcı onayı olmadan hiçbir şey yayınlanmaz.** Yeni bölüm üret → kullanıcıya gönder → onay bekle.
   Onay gelirse klasöre `YAYIN_ZAMANI` (`YYYY-MM-DD HH:MM (İstanbul)`) yaz ve push et.
 - Yayın saatleri: her gün **12:00, 14:00, 16:00, 18:00** (İstanbul), günde 4 video.
-  `.github/workflows/yayinla.yml` 20 dakikada bir `araclar/zamanla.py` ile zamanı gelen bölüme
+  GitHub'ın kendi zamanlayıcısı güvenilmez çıktı (6 Aralık 12:00 kaçtı); bunun yerine Claude zamanlanmış görevi her yuvada
+  `yayinla.yml`'i workflow_dispatch ile tetikler, o da `araclar/zamanla.py` ile zamanı gelen bölüme
   `KULLANICI_ONAYI` yazar ve yükler. Yeni onaylı bölümleri, son planlı yuvadan sonraki boş yuvalara sırayla koy.
 - **Elde yayınlanmamış video varken yeni video hazırlama** (kullanıcı isteği, 2026-12-05).
 - **"Abi" yerine "abisinin":** yeni videolarda Puslu Çocuk "abi" demez, onun yerine Karabük ağzıyla
