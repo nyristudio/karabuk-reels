@@ -23,6 +23,21 @@ Bu depo **@dumanlikent.ai** Instagram hesabının Reels hattıdır (Karabük tem
   dönen kelime zamanlarındaki break işaretlerinden replikler ayrılır (`araclar/prep_ep.py`).
 - Kişilere, gerçek kurumlara hakaret yok; Kardemir logosu/kurumsal görseli kullanılmaz, yalnızca adı geçer.
 
+## Senaryo ve açıklama kuralları (instagram-agent-skill'den uyarlandı, 2026-12-11)
+- **Kanca ilk 2 saniyede:** ilk replik ~6 kelime, selam/"bugün size" yok; somut bir sayı ya da absürt sonuçla aç
+  ("Kardemir'in dumanı 3 mahalle öteden kahvaltımı yaktı" gibi). Bölüm, normalde 6. saniyede gelecek cümleyle başlar.
+- **Ekrandaki kanca yazısı** ilk karede, en fazla 6 kelime, konuşulan cümlenin kısa/sert hâli. Güvenli alan: 1080x1920'de
+  y 230–1440 arası, sağdaki 230 px boş (Reels arayüzü üstüne biner).
+- **Bir bölüm = bir fikir.** İki ayrı şaka konusu varsa iki bölümdür (şakaları bölümlere yayma kuralıyla aynı).
+- **Görüntü her ~4 saniyede değişsin** (yakın plan, fx, karakter girişi); sabit kare izleyicinin çıktığı yerdir.
+- **Döngü:** son replik ilk replikteki bir kelimeyi tekrarlasın; video bitince baştan izlenmesi kolaylaşır.
+- **Tek çağrı:** sonda tek istek (yorum sorusu). "Takip et, beğen, kaydet" hepsi birden olmaz.
+- **aciklama.txt:** ilk satır kanca (≤125 karakter), sonra bölüm adı, kişisel ve tek kelimeyle cevaplanan yorum sorusu
+  ("Senin pencereden ne görünüyor? 👇" gibi), en sonda **3–5 konu etiketi** (`#Karabük` dahil; #reels/#komikvideo gibi
+  genel etiket yok; Instagram 18.12.2025'ten beri 5'ten fazlasını saymıyor). Paketlerken
+  `python3 araclar/aciklama_kontrol.py videolar/NNN-ad` → HAZIR ya da BAK olmalı. Yükleyici de son güvence olarak fazla
+  etiketi, görünmez karakterleri ve em dash'i Instagram'a göndermeden temizler.
+
 ## Karakterler ve sesler (voice_id)
 P Puslu Çocuk — Kirpi `CoeHIrlMg4PqU3j5qSg8` · T Turist — Duygu C `Rnbz9MZgX4nkmTzXgezp`
 S Servis şoförü `RJsYZtf4IKkIJdJJ1QR4` · K Safranbolulu kuzen `djCrLiIhRk9t9j1Zxmy4` · H Spiker `F1p3klTaskIlYuPtmpaz`
