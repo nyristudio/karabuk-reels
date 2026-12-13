@@ -1,0 +1,11 @@
+{
+ "zaman": "2026-12-13T11:01:29.813688Z",
+ "bolum": null,
+ "media_id": "18141194851731462",
+ "medya": {
+  "error": "{\"error\":{\"message\":\"Unsupported get request. Object with ID '18141194851731462' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodException\",\"error_subcode\":33,\"fbtrace_id\":\"A5_2AdbXg-9FwK6YuSC8Wn9\"}}"
+ },
+ "yorumlar": {
+  "hata": "{\"error\":{\"message\":\"Unsupported get request. Object with ID '18141194851731462' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodE"
+ }
+}
