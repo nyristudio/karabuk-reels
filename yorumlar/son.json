@@ -1,13 +1,21 @@
 {
- "zaman": "2026-12-13T11:09:42.751340Z",
+ "zaman": "2026-12-13T12:32:46.690105Z",
  "bolum": "videolar/001-kedi-cakal-b1",
  "media_id": "18132352921868382",
  "medya": {
   "id": "18132352921868382",
-  "comments_count": 0,
-  "like_count": 0,
+  "comments_count": 1,
+  "like_count": 10,
   "permalink": "https://www.instagram.com/reel/Dg4vFzptDGS/",
   "timestamp": "2026-12-13T11:08:59+0000"
  },
- "yorumlar": []
+ "yorumlar": [
+  {
+   "id": "17993224623108378",
+   "like_count": 1,
+   "text": "Benim için dinazor ekle",
+   "timestamp": "2026-12-13T12:15:57+0000",
+   "username": "1m3r_byss"
+  }
+ ]
 }
