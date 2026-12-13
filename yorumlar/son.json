@@ -1,11 +1,13 @@
 {
- "zaman": "2026-12-13T11:02:06.959869Z",
- "bolum": null,
- "media_id": "liste",
+ "zaman": "2026-12-13T11:09:42.751340Z",
+ "bolum": "videolar/001-kedi-cakal-b1",
+ "media_id": "18132352921868382",
  "medya": {
-  "error": "{\"error\":{\"message\":\"Unsupported get request. Object with ID 'liste' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/developers.facebook.com\\/docs\\/graph-api\",\"type\":\"GraphMethodException\",\"code\":100,\"error_subcode\":33,\"fbtrace_id\":\"A1BaF1frM_6W6BXqUHsTL4u\"}}"
+  "id": "18132352921868382",
+  "comments_count": 0,
+  "like_count": 0,
+  "permalink": "https://www.instagram.com/reel/Dg4vFzptDGS/",
+  "timestamp": "2026-12-13T11:08:59+0000"
  },
- "yorumlar": {
-  "hata": "{\"error\":{\"message\":\"Unsupported get request. Object with ID 'liste' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/developers.facebook.com\\/docs\\/graph-api\",\"type\":\"GraphMethodException\",\"code\":10"
- }
+ "yorumlar": []
 }
