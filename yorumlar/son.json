@@ -1,21 +1,56 @@
 {
- "zaman": "2026-12-13T12:32:46.690105Z",
+ "zaman": "2026-12-13T16:32:54.784810Z",
  "bolum": "videolar/001-kedi-cakal-b1",
  "media_id": "18132352921868382",
  "medya": {
   "id": "18132352921868382",
-  "comments_count": 1,
-  "like_count": 10,
+  "comments_count": 6,
+  "like_count": 20,
   "permalink": "https://www.instagram.com/reel/Dg4vFzptDGS/",
   "timestamp": "2026-12-13T11:08:59+0000"
  },
  "yorumlar": [
+  {
+   "id": "17942682339122673",
+   "like_count": 2,
+   "text": "Abi bizim icin git devasa bir kedi yap hepsini yer",
+   "timestamp": "2026-12-13T12:46:06+0000",
+   "username": "arasersoez7"
+  },
+  {
+   "id": "18140530561735201",
+   "like_count": 1,
+   "text": "Bir tane thanos (parmağını siklatsin )",
+   "timestamp": "2026-12-13T13:10:31+0000",
+   "username": "mert__01_27"
+  },
   {
    "id": "17993224623108378",
    "like_count": 1,
    "text": "Benim için dinazor ekle",
    "timestamp": "2026-12-13T12:15:57+0000",
    "username": "1m3r_byss"
+  },
+  {
+   "id": "17873493960660046",
+   "like_count": 0,
+   "text": "Kedi",
+   "timestamp": "2026-12-13T14:37:01+0000",
+   "username": "sumeya_polat_2121"
+  },
+  {
+   "id": "17994596838084741",
+   "like_count": 0,
+   "text": "insallah kediler kazanır",
+   "timestamp": "2026-12-13T13:14:22+0000",
+   "username": "h.sereff"
+  },
+  {
+   "id": "18135883924790834",
+   "like_count": 0,
+   "text": "Nir tane godzilla",
+   "timestamp": "2026-12-13T13:07:17+0000",
+   "username": "bir_maymun53"
   }
  ]
 }
