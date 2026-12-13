@@ -14,6 +14,11 @@ def son_bolum():
 def main():
     mid = os.environ.get("MEDIA_ID", "").strip()
     bolum = None
+    if mid == "liste":  # teşhis: hesabın son medyaları
+        r = Y.call("GET", f"{Y.IG_USER_ID}/media", soft=True, fields="id,caption,comments_count,like_count,timestamp", limit=5)
+        print(json.dumps(r, ensure_ascii=False)[:1500])
+        if r.get("data"): mid = r["data"][0]["id"]
+        else: return
     if not mid:
         s = son_bolum()
         if not s:
