@@ -1,0 +1,32 @@
+name: Yorumları çek
+
+on:
+  workflow_dispatch:
+    inputs:
+      media_id:
+        description: "İsteğe bağlı medya kimliği (boşsa son yayınlanan bölüm)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-yayin
+  cancel-in-progress: false
+
+jobs:
+  yorumlar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yorumları oku
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_ID: ${{ github.event.inputs.media_id }}
+        run: python3 araclar/yorumlar.py
+      - name: Kaydet
+        run: |
+          git config user.name "yorum-npc"; git config user.email "yorum-npc@users.noreply.github.com"
+          git add yorumlar
+          if ! git diff --cached --quiet; then git commit -m "Yorumlar güncellendi [skip ci]"; for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 5; done; fi
