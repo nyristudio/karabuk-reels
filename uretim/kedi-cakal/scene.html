@@ -275,5 +275,9 @@ function overlay(t,sh){const n=sh.name,a=sh.a;
 }
 window.setup=async(words)=>{WORDS=words;await document.fonts.load('800 60px B');return true};
 window.frame=(t)=>{render(t);return OUT.toDataURL('image/jpeg',0.9)};
+window.pp=()=>{armyZ=4;placeArmy(1,0,true);jackFar.visible=true;heroJ.visible=false;dust.visible=false;patch.visible=false;yarn.visible=false;
+ army.forEach(k=>k.visible=false);hero.visible=true;hero.position.set(0,0,30);hero.userData.brows.visible=true;animKitten(hero,0.5);hero.userData.eyes.scale.y=1;hero.userData.eyes.position.y=0;
+ scene.fog.near=20;scene.fog.far=120;cam.fov=40;cam.aspect=W/H;look(0.5,1.0,27.4,0,0.78,30);cam.updateProjectionMatrix();aimShadow(0,30,8);
+ renderer.render(scene,cam);X.drawImage(renderer.domElement,0,0);return OUT.toDataURL('image/png')};
 window.ready=true;
 </script></body></html>
