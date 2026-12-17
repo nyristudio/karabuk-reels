@@ -1,5 +1,7 @@
 # @dumanlikent.ai Reels hattı — "100.000 Çakal vs 1 Minik Kedi"
 
+> ⛔ **Kedi–çakal serisi İPTAL (kullanıcı isteği, 2026-12-17).** Otomatik mod ve aşağıdaki yayın onayı artık geçerli değil; bu seri için üretim/yayın yapma.
+
 Bu depo **@dumanlikent.ai** Instagram hesabının Reels hattıdır. 13 Aralık 2026'dan itibaren hesapta
 **kedi–çakal serisi** paylaşılır. Eski Karabük serisi ("Dumanlı Kentin Puslu Çocuğu") depodan kaldırıldı;
 geçmişi git kayıtlarında duruyor. @cizgikesitai hesabıyla karıştırma; oraya asla paylaşım yapılmaz
